@@ -24,11 +24,11 @@ function radar(svg){
   const items = svg.dataset.v.split(',').map(s => { const [k,v] = s.split(':'); return { k, v: +v }; });
   const N = items.length, C = 100, R = 62, pt = (i,r) => { const a = -Math.PI/2 + i*2*Math.PI/N; return [C + r*Math.cos(a), C + r*Math.sin(a)]; };
   svg.setAttribute('viewBox','0 0 200 200'); let h = '';
-  [.25,.5,.75,1].forEach(f => h += `<polygon points="${items.map((_,i)=>pt(i,R*f).join(',')).join(' ')}" fill="none" stroke="#0b5a2d" stroke-opacity="${f==1?.3:.14}"/>`);
-  items.forEach((_,i)=>{ const [x,y]=pt(i,R); h += `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="#0b5a2d" stroke-opacity=".14"/>`; });
+  [.25,.5,.75,1].forEach(f => h += `<polygon points="${items.map((_,i)=>pt(i,R*f).join(',')).join(' ')}" fill="none" stroke="#345a52" stroke-opacity="${f==1?.3:.14}"/>`);
+  items.forEach((_,i)=>{ const [x,y]=pt(i,R); h += `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="#345a52" stroke-opacity=".14"/>`; });
   const poly = items.map((it,i)=>pt(i,R*it.v/100).join(',')).join(' ');
-  h += `<polygon points="${poly}" fill="#f07a1c" fill-opacity=".28" stroke="#f07a1c" stroke-width="2.4" stroke-linejoin="round"/>`;
-  items.forEach((it,i)=>{ const [x,y]=pt(i,R*it.v/100); h += `<circle cx="${x}" cy="${y}" r="3.6" fill="#0b5a2d"/>`; const [lx,ly]=pt(i,R+22); h += `<text x="${lx}" y="${ly+3}" text-anchor="middle" font-size="9.5" font-family="Poppins,sans-serif" font-weight="600" fill="#06391c">${it.k}</text>`; });
+  h += `<polygon points="${poly}" fill="#c87949" fill-opacity=".28" stroke="#c87949" stroke-width="2.4" stroke-linejoin="round"/>`;
+  items.forEach((it,i)=>{ const [x,y]=pt(i,R*it.v/100); h += `<circle cx="${x}" cy="${y}" r="3.6" fill="#345a52"/>`; const [lx,ly]=pt(i,R+22); h += `<text x="${lx}" y="${ly+3}" text-anchor="middle" font-size="9.5" font-family="Poppins,sans-serif" font-weight="600" fill="#1f3a35">${it.k}</text>`; });
   svg.innerHTML = h;
 }
 $$('svg.radar').forEach(radar);
