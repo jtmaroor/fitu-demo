@@ -2,7 +2,7 @@
   --green:#345a52;--green-d:#1f3a35;--green-m:#4d7d72;--lime:#e7e3df;--lime-2:#f3efe9;
   --orange:#c87949;--orange-d:#9c5428;--cream:#faf6f0;--paper:#ffffff;--ink:#1f2a28;--mute:#636164;
   --grey:#767477;--sand:#f3dfc8;--on-o:#14201d;--r:26px;--sh:0 14px 40px -14px rgba(31,58,53,.28);--sh2:0 6px 18px -8px rgba(31,58,53,.25);
-  --serif:'Playfair Display',Georgia,serif;--sans:'Poppins','Segoe UI',system-ui,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;--logo:'Montserrat','Poppins',sans-serif;--sans:'Poppins','Segoe UI',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -27,14 +27,11 @@ p{color:var(--mute)}
 
 /* Paint codes (Asian Paints): --green 7541 Meadow Path, --orange 9941 Mehrangarh Brown, --grey K080 Brushed Metal */
 /* logo */
-.logo{display:inline-flex;align-items:center;gap:10px;line-height:1;color:var(--green)}
-.logo .fig{width:42px;height:42px;fill:var(--orange);flex:none}
-.logo .lt{display:flex;flex-direction:column;align-items:center}
-.logo b{font-weight:600;font-size:1.55rem;letter-spacing:.01em}
-.logo small{font-weight:500;font-size:.5rem;letter-spacing:.2em;margin:4px -.2em 0 0;white-space:nowrap}
-.logo .st{display:flex;align-items:center;gap:6px;align-self:stretch;margin-right:0}
-.logo .st:before,.logo .st:after{content:"";flex:1;height:1px;background:var(--orange)}
-.footer .logo{color:var(--sand)}.footer .logo .fig{fill:var(--sand)}
+.logo{display:inline-flex;flex-direction:column;line-height:1;align-items:flex-start}
+.logo b{font-family:var(--logo);font-style:italic;font-weight:900;letter-spacing:-.04em;font-size:2rem;color:var(--green)}
+.logo b i{color:var(--orange);font-style:italic;margin-left:.18em}
+.logo small{font-family:var(--logo);font-weight:600;font-size:.5rem;letter-spacing:.42em;color:var(--green);margin-top:3px;white-space:nowrap}
+.dark .logo b,.footer .logo b{color:#fff}.footer .logo small{color:#d3dcd6}
 
 
 /* header */
